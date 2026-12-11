@@ -1,0 +1,636 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-ring: hsl(var(--ring));
+  --color-input: hsl(var(--input));
+  --color-border: hsl(var(--border));
+  --color-destructive: hsl(var(--destructive));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card: hsl(var(--card));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* ===== LIGHT MODE ===== */
+
+  /* Primary - Emerald Green (Trust, Growth, Real Estate) */
+  --primary: 158 64% 52%; /* #16A34A - Main brand color */
+  --primary-foreground: 0 0% 100%; /* White text on primary */
+
+  /* Secondary - Slate Blue (Professional, Calming) */
+  --secondary: 215 20% 65%; /* #8FA5B8 - Supporting color */
+  --secondary-foreground: 222 47% 11%; /* Dark text on secondary */
+
+  /* Accent - Warm Amber (Highlights, CTAs) */
+  --accent: 38 92% 50%; /* #F59E0B - Attention grabber */
+  --accent-foreground: 0 0% 100%; /* White text on accent */
+
+  /* Background & Surfaces */
+  --background: 0 0% 100%; /* #FFFFFF - Pure white */
+  --foreground: 222 47% 11%; /* #1F2937 - Almost black text */
+
+  --card: 0 0% 100%; /* #FFFFFF - Card background */
+  --card-foreground: 222 47% 11%; /* Dark text on cards */
+
+  --popover: 0 0% 100%; /* #FFFFFF - Popover background */
+  --popover-foreground: 222 47% 11%; /* Dark text on popover */
+
+  /* Muted (Subtle backgrounds, disabled states) */
+  --muted: 210 40% 96%; /* #F1F5F9 - Very light gray */
+  --muted-foreground: 215 16% 47%; /* #64748B - Medium gray text */
+
+  /* Destructive (Errors, Warnings) */
+  --destructive: 0 84% 60%; /* #EF4444 - Red for errors */
+  --destructive-foreground: 0 0% 100%; /* White text on red */
+
+  /* Borders & Inputs */
+  --border: 214 32% 91%; /* #E2E8F0 - Light border */
+  --input: 214 32% 91%; /* #E2E8F0 - Input border */
+  --ring: 158 64% 52%; /* Primary color for focus rings */
+
+  /* Border Radius */
+  --radius: 0.5rem; /* 8px - Rounded corners */
+
+  /* Chart Colors (preserved from original) */
+  --chart-1: 158 64% 52%;
+  --chart-2: 215 20% 65%;
+  --chart-3: 38 92% 50%;
+  --chart-4: 217 91% 60%;
+  --chart-5: 0 84% 60%;
+
+  /* Sidebar Colors (preserved from original) */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-primary: 158 64% 52%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 210 40% 96%;
+  --sidebar-accent-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-ring: 158 64% 52%;
+
+  /* Semantic Color Tokens */
+  --success: 158 64% 52%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --info: 217 91% 60%;
+  --info-foreground: 0 0% 100%;
+}
+
+.dark {
+  /* ===== DARK MODE ===== */
+
+  /* Primary - Lighter Emerald (Better contrast on dark) */
+  --primary: 158 64% 60%; /* #34D399 - Lighter, desaturated green */
+  --primary-foreground: 222 84% 5%; /* Almost black text on primary */
+
+  /* Secondary - Lighter Slate (Subtle on dark) */
+  --secondary: 215 20% 40%; /* #5A6C7D - Muted blue-gray */
+  --secondary-foreground: 210 40% 98%; /* Off-white text */
+
+  /* Accent - Softer Amber (Less harsh on dark) */
+  --accent: 38 92% 55%; /* #FBBF24 - Softer amber */
+  --accent-foreground: 222 84% 5%; /* Dark text on accent */
+
+  /* Background & Surfaces - Dark Gray (NOT pure black) */
+  --background: 222 47% 8%; /* #0F1419 - Very dark blue-gray */
+  --foreground: 210 40% 98%; /* #F9FAFB - Off-white text */
+
+  /* Cards - Elevated surfaces (lighter than background) */
+  --card: 222 47% 11%; /* #1A202C - Slightly lighter */
+  --card-foreground: 210 40% 98%; /* Off-white text on cards */
+
+  --popover: 222 47% 11%; /* #1A202C - Same as card */
+  --popover-foreground: 210 40% 98%; /* Off-white text */
+
+  /* Muted (Subtle backgrounds in dark mode) */
+  --muted: 217 33% 17%; /* #1E293B - Dark slate */
+  --muted-foreground: 215 20% 65%; /* #94A3B8 - Light gray text */
+
+  /* Destructive (Softer red for dark mode) */
+  --destructive: 0 63% 31%; /* #991B1B - Darker red */
+  --destructive-foreground: 210 40% 98%; /* Off-white text */
+
+  /* Borders & Inputs (Subtle in dark mode) */
+  --border: 217 33% 17%; /* #1E293B - Dark border */
+  --input: 217 33% 17%; /* #1E293B - Input border */
+  --ring: 158 64% 60%; /* Lighter primary for focus */
+
+  /* Chart Colors (adjusted for dark mode) */
+  --chart-1: 158 64% 60%;
+  --chart-2: 215 20% 40%;
+  --chart-3: 38 92% 55%;
+  --chart-4: 217 91% 65%;
+  --chart-5: 0 63% 31%;
+
+  /* Sidebar Colors (adjusted for dark mode) */
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 158 64% 60%;
+  --sidebar-primary-foreground: 222 84% 5%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-ring: 158 64% 60%;
+
+  /* Semantic Color Tokens (adjusted for dark) */
+  --success: 158 64% 60%;
+  --success-foreground: 222 84% 5%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 222 84% 5%;
+  --info: 217 91% 65%;
+  --info-foreground: 222 84% 5%;
+}
+
+/* ===== APPLICATION COLORS (Base styles) ===== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+/* ===== UTILITY CLASSES FOR REAL ESTATE SPECIFIC COLORS ===== */
+
+/* Property Status Colors */
+.status-for-sale {
+  @apply bg-emerald-500 text-white dark:bg-emerald-600;
+}
+
+.status-for-rent {
+  @apply bg-blue-500 text-white dark:bg-blue-600;
+}
+
+.status-sold {
+  @apply bg-gray-500 text-white dark:bg-gray-600;
+}
+
+.status-pending {
+  @apply bg-amber-500 text-white dark:bg-amber-600;
+}
+
+/* Price Change Indicators */
+.price-up {
+  @apply text-red-600 dark:text-red-400;
+}
+
+.price-down {
+  @apply text-emerald-600 dark:text-emerald-400;
+}
+
+.price-stable {
+  @apply text-gray-600 dark:text-gray-400;
+}
+
+/* Investment Insight Colors */
+.insight-hot {
+  @apply border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20;
+}
+
+.insight-trending {
+  @apply border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-900/20;
+}
+
+.insight-stable {
+  @apply border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-900/20;
+}
+
+/* ===== GRADIENT BACKGROUNDS ===== */
+.gradient-hero-light {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+}
+
+.gradient-hero-dark {
+  background: linear-gradient(135deg, #0f1419 0%, #1a202c 100%);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* ===== OPACITY SCALES (For overlays and shadows) ===== */
+.overlay-light {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.overlay-dark {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* ===== TEXT HIERARCHY COLORS ===== */
+.text-primary {
+  @apply text-foreground;
+}
+
+.text-secondary {
+  @apply text-muted-foreground;
+}
+
+.text-tertiary {
+  @apply text-muted-foreground/70;
+}
+
+.text-brand {
+  @apply text-primary;
+}
+
+/* ===== LEAFLET MAP CONTAINER STYLING ===== */
+.leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  z-index: 0 !important;
+  position: relative !important;
+}
+
+.leaflet-container .leaflet-pane {
+  z-index: 1 !important;
+}
+
+.leaflet-container .leaflet-tile-pane {
+  z-index: 2 !important;
+}
+
+.leaflet-container .leaflet-overlay-pane {
+  z-index: 3 !important;
+}
+
+.leaflet-container .leaflet-shadow-pane {
+  z-index: 4 !important;
+}
+
+.leaflet-container .leaflet-marker-pane {
+  z-index: 5 !important;
+}
+
+.leaflet-container .leaflet-tooltip-pane {
+  z-index: 6 !important;
+}
+
+.leaflet-container .leaflet-popup-pane {
+  z-index: 7 !important;
+}
+
+/* ===== LEAFLET POPUP STYLING ===== */
+.leaflet-popup-content-wrapper {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  color: #1f2937 !important;
+}
+
+.leaflet-popup-content p {
+  margin: 0 !important;
+  color: #1f2937 !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #ffffff !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background-color: #1a202c !important;
+  color: #f9fafb !important;
+}
+
+.dark .leaflet-popup-content {
+  color: #f9fafb !important;
+}
+
+.dark .leaflet-popup-content p {
+  color: #f9fafb !important;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: #1a202c !important;
+}
+
+:root {
+  /* ===== LIGHT MODE ===== */
+
+  /* Primary - Emerald Green (Trust, Growth, Real Estate) */
+  --primary: 158 64% 52%; /* #16A34A - Main brand color */
+  --primary-foreground: 0 0% 100%; /* White text on primary */
+
+  /* Secondary - Slate Blue (Professional, Calming) */
+  --secondary: 215 20% 65%; /* #8FA5B8 - Supporting color */
+  --secondary-foreground: 222 47% 11%; /* Dark text on secondary */
+
+  /* Accent - Warm Amber (Highlights, CTAs) */
+  --accent: 38 92% 50%; /* #F59E0B - Attention grabber */
+  --accent-foreground: 0 0% 100%; /* White text on accent */
+
+  /* Background & Surfaces */
+  --background: 0 0% 100%; /* #FFFFFF - Pure white */
+  --foreground: 222 47% 11%; /* #1F2937 - Almost black text */
+
+  --card: 0 0% 100%; /* #FFFFFF - Card background */
+  --card-foreground: 222 47% 11%; /* Dark text on cards */
+
+  --popover: 0 0% 100%; /* #FFFFFF - Popover background */
+  --popover-foreground: 222 47% 11%; /* Dark text on popover */
+
+  /* Muted (Subtle backgrounds, disabled states) */
+  --muted: 210 40% 96%; /* #F1F5F9 - Very light gray */
+  --muted-foreground: 215 16% 47%; /* #64748B - Medium gray text */
+
+  /* Destructive (Errors, Warnings) */
+  --destructive: 0 84% 60%; /* #EF4444 - Red for errors */
+  --destructive-foreground: 0 0% 100%; /* White text on red */
+
+  /* Borders & Inputs */
+  --border: 214 32% 91%; /* #E2E8F0 - Light border */
+  --input: 214 32% 91%; /* #E2E8F0 - Input border */
+  --ring: 158 64% 52%; /* Primary color for focus rings */
+
+  /* Border Radius */
+  --radius: 0.5rem; /* 8px - Rounded corners */
+
+  /* Chart Colors (preserved from original) */
+  --chart-1: 158 64% 52%;
+  --chart-2: 215 20% 65%;
+  --chart-3: 38 92% 50%;
+  --chart-4: 217 91% 60%;
+  --chart-5: 0 84% 60%;
+
+  /* Sidebar Colors (preserved from original) */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-primary: 158 64% 52%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 210 40% 96%;
+  --sidebar-accent-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 91%;
+  --sidebar-ring: 158 64% 52%;
+
+  /* Semantic Color Tokens */
+  --success: 158 64% 52%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --info: 217 91% 60%;
+  --info-foreground: 0 0% 100%;
+}
+
+.dark {
+  /* ===== DARK MODE ===== */
+
+  /* Primary - Lighter Emerald (Better contrast on dark) */
+  --primary: 158 64% 60%; /* #34D399 - Lighter, desaturated green */
+  --primary-foreground: 222 84% 5%; /* Almost black text on primary */
+
+  /* Secondary - Lighter Slate (Subtle on dark) */
+  --secondary: 215 20% 40%; /* #5A6C7D - Muted blue-gray */
+  --secondary-foreground: 210 40% 98%; /* Off-white text */
+
+  /* Accent - Softer Amber (Less harsh on dark) */
+  --accent: 38 92% 55%; /* #FBBF24 - Softer amber */
+  --accent-foreground: 222 84% 5%; /* Dark text on accent */
+
+  /* Background & Surfaces - Dark Gray (NOT pure black) */
+  --background: 222 47% 8%; /* #0F1419 - Very dark blue-gray */
+  --foreground: 210 40% 98%; /* #F9FAFB - Off-white text */
+
+  /* Cards - Elevated surfaces (lighter than background) */
+  --card: 222 47% 11%; /* #1A202C - Slightly lighter */
+  --card-foreground: 210 40% 98%; /* Off-white text on cards */
+
+  --popover: 222 47% 11%; /* #1A202C - Same as card */
+  --popover-foreground: 210 40% 98%; /* Off-white text */
+
+  /* Muted (Subtle backgrounds in dark mode) */
+  --muted: 217 33% 17%; /* #1E293B - Dark slate */
+  --muted-foreground: 215 20% 65%; /* #94A3B8 - Light gray text */
+
+  /* Destructive (Softer red for dark mode) */
+  --destructive: 0 63% 31%; /* #991B1B - Darker red */
+  --destructive-foreground: 210 40% 98%; /* Off-white text */
+
+  /* Borders & Inputs (Subtle in dark mode) */
+  --border: 217 33% 17%; /* #1E293B - Dark border */
+  --input: 217 33% 17%; /* #1E293B - Input border */
+  --ring: 158 64% 60%; /* Lighter primary for focus */
+
+  /* Chart Colors (adjusted for dark mode) */
+  --chart-1: 158 64% 60%;
+  --chart-2: 215 20% 40%;
+  --chart-3: 38 92% 55%;
+  --chart-4: 217 91% 65%;
+  --chart-5: 0 63% 31%;
+
+  /* Sidebar Colors (adjusted for dark mode) */
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 210 40% 98%;
+  --sidebar-primary: 158 64% 60%;
+  --sidebar-primary-foreground: 222 84% 5%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 33% 17%;
+  --sidebar-ring: 158 64% 60%;
+
+  /* Semantic Color Tokens (adjusted for dark) */
+  --success: 158 64% 60%;
+  --success-foreground: 222 84% 5%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 222 84% 5%;
+  --info: 217 91% 65%;
+  --info-foreground: 222 84% 5%;
+}
+
+/* ===== APPLICATION COLORS (Base styles) ===== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+/* ===== UTILITY CLASSES FOR REAL ESTATE SPECIFIC COLORS ===== */
+
+/* Property Status Colors */
+.status-for-sale {
+  @apply bg-emerald-500 text-white dark:bg-emerald-600;
+}
+
+.status-for-rent {
+  @apply bg-blue-500 text-white dark:bg-blue-600;
+}
+
+.status-sold {
+  @apply bg-gray-500 text-white dark:bg-gray-600;
+}
+
+.status-pending {
+  @apply bg-amber-500 text-white dark:bg-amber-600;
+}
+
+/* Price Change Indicators */
+.price-up {
+  @apply text-red-600 dark:text-red-400;
+}
+
+.price-down {
+  @apply text-emerald-600 dark:text-emerald-400;
+}
+
+.price-stable {
+  @apply text-gray-600 dark:text-gray-400;
+}
+
+/* Investment Insight Colors */
+.insight-hot {
+  @apply border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20;
+}
+
+.insight-trending {
+  @apply border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-900/20;
+}
+
+.insight-stable {
+  @apply border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-900/20;
+}
+
+/* ===== GRADIENT BACKGROUNDS ===== */
+.gradient-hero-light {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+}
+
+.gradient-hero-dark {
+  background: linear-gradient(135deg, #0f1419 0%, #1a202c 100%);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* ===== OPACITY SCALES (For overlays and shadows) ===== */
+.overlay-light {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.overlay-dark {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* ===== TEXT HIERARCHY COLORS ===== */
+.text-primary {
+  @apply text-foreground;
+}
+
+.text-secondary {
+  @apply text-muted-foreground;
+}
+
+.text-tertiary {
+  @apply text-muted-foreground/70;
+}
+
+.text-brand {
+  @apply text-primary;
+}
+
+/* ===== LEAFLET POPUP STYLING ===== */
+.leaflet-popup-content-wrapper {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  color: #1f2937 !important;
+}
+
+.leaflet-popup-content p {
+  margin: 0 !important;
+  color: #1f2937 !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #ffffff !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background-color: #1a202c !important;
+  color: #f9fafb !important;
+}
+
+.dark .leaflet-popup-content {
+  color: #f9fafb !important;
+}
+
+.dark .leaflet-popup-content p {
+  color: #f9fafb !important;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: #1a202c !important;
+}
