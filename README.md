@@ -288,15 +288,15 @@ Contract-first changes: update `backend/app/schemas/<module>/` and `frontend/typ
 
 ## Team
 
-FYP project — **National University of Computer & Emerging Sciences (FAST-NU), Islamabad**
+FYP project — **University of Engineering and Technology, Taxila**
 
 | Name | ID |
 |------|-----|
-| Hammad Zahid | 22I-2433 |
-| Shazer Nadeem | 22I-2043 |
-| Moaz Murtaza | 22I-1902 |
+| Kamran Shahid | 23-CS-077 |
+| Abdul Rehman | 23-CS-122 |
+| Zaeem Mehmood | 23-CS-151 |
 
-Supervisor: **Dr. Adil Majeed** · Session 2022–2026
+Supervisor: **Dr. Aun Irtaza** · Session 2023–2027
 
 ---
 
